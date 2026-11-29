@@ -569,7 +569,7 @@ export const LENDER_INFO: LenderInfo[] = [
     ],
   },
   {
-    slug: 'capital-one', name: 'Capital One', type: 'card', aliases: ['Capital One UK', 'Post Office credit card', 'Ocean credit card'],
+    slug: 'capital-one', name: 'Capital One', type: 'card', aliases: ['Capital One UK', 'Post Office credit card', 'Ocean credit card', 'Luma', 'Luma credit card'],
     entity: 'Capital One (Europe) plc', frn: '204440', companyNo: '03879023', group: 'Capital One Financial Corporation',
     products: 'Credit cards, including the Very and Littlewoods credit cards', status: 'Trading',
     about: [
@@ -586,6 +586,7 @@ export const LENDER_INFO: LenderInfo[] = [
     sources: [
       { label: 'Capital One: Post Office credit card legal information', url: 'https://www.capitalone.co.uk/postoffice/legal-information' },
       { label: 'Capital One: Ocean credit card legal information', url: 'https://capitalone.co.uk/ocean/legal-information' },
+      { label: 'Luma credit card website, from Capital One (Europe) plc', url: 'https://www.luma.co.uk/' },
       { label: 'Capital One: making your complaint', url: 'https://www.capitalone.co.uk/support/making-your-complaint' },
       { label: 'Companies House: Capital One (Europe) plc', url: 'https://find-and-update.company-information.service.gov.uk/company/03879023' },
       { label: 'FCA: warning naming Capital One (Europe) plc, FRN 204440', url: 'https://www.fca.org.uk/news/warnings/capital-1-europe-trading-and-investing-clone-fca-authorised-firm' },
