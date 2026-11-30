@@ -124,6 +124,8 @@ export const PUT_RIGHT_NOTE: Record<LenderType, string> = {
   bnpl: 'The ombudsman’s usual approach to unaffordable lending is to remove charges added, refund any overpayment with interest and remove negative entries from your credit file. Because most plans are interest-free, the main gains are charges and your credit file.',
 };
 
+const PAID_OFF = { kind: 'Guide', label: 'Claiming for a loan you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' };
+
 export function typeFaqs(l: LenderInfo) {
   const n = l.name;
   const reply = { q: `How long does ${n} have to reply?`, a: `Eight weeks. If ${n} hasn’t sent a final response by then, or you’re unhappy with it, the complaint can go to the Financial Ombudsman, normally within six months of the final response.` };
@@ -135,21 +137,26 @@ export function typeFaqs(l: LenderInfo) {
       { q: 'Will my overdraft be taken away?', a: 'It can be. If a complaint is upheld, the bank may reduce or remove the overdraft and agree an affordable way to repay what’s left.' },
       reply, time,
     ];
-    case 'payday':
+    case 'payday': return [
+      { q: `Can I claim back interest on ${n} loans?`, a: `Yes, if ${n} lent when it should have seen the loans weren’t affordable, for example when you kept taking new loans to cover old ones. The interest and charges on those loans can be refunded.`, link: { kind: 'Guide', label: 'Claim back payday loan interest', href: '/claim-types/payday-loans/claim-back-payday-loan-interest/' } },
+      { q: 'Can I claim if I’ve paid the loan off?', a: 'Yes. Repaid loans can still be looked at, subject to time limits.', link: PAID_OFF },
+      { q: 'What if my loan was sold to a debt collector?', a: `You still complain to ${n}, the lender that made the decision to lend.`, link: { kind: 'Guide', label: 'Debt sold to a debt collector', href: '/claim-types/personal-loans/debt-sold-to-debt-collector/' } },
+      reply, time,
+    ];
     case 'loan':
     case 'doorstep': return [
-      { q: 'Can I claim if I’ve paid the loan off?', a: 'Yes. Repaid loans can still be looked at, subject to time limits.' },
+      { q: 'Can I claim if I’ve paid the loan off?', a: 'Yes. Repaid loans can still be looked at, subject to time limits.', link: PAID_OFF },
       { q: 'What if my loan was sold to a debt collector?', a: `You still complain to ${n}, the lender that made the decision to lend.`, link: { kind: 'Guide', label: 'Debt sold to a debt collector', href: '/claim-types/personal-loans/debt-sold-to-debt-collector/' } },
       reply, time,
     ];
     case 'guarantor': return [
       { q: 'Can my guarantor complain too?', a: `Yes, if they were asked to pay. ${n} should have checked they could afford to make the repayments if you couldn’t.` },
-      { q: 'Can I claim if I’ve paid the loan off?', a: 'Yes. Repaid loans can still be looked at, subject to time limits.' },
+      { q: 'Can I claim if I’ve paid the loan off?', a: 'Yes. Repaid loans can still be looked at, subject to time limits.', link: PAID_OFF },
       reply, time,
     ];
     case 'logbook': return [
       { q: 'Can I claim if my car was taken?', a: 'Yes. If the loan should never have been made, the complaint can still be looked at, subject to time limits.' },
-      { q: 'Can I claim if I’ve paid the loan off?', a: 'Yes. Repaid loans can still be looked at, subject to time limits.' },
+      { q: 'Can I claim if I’ve paid the loan off?', a: 'Yes. Repaid loans can still be looked at, subject to time limits.', link: PAID_OFF },
       reply, time,
     ];
     case 'carfinance': return [
@@ -160,6 +167,7 @@ export function typeFaqs(l: LenderInfo) {
     case 'bnpl': return [
       { q: `Can I complain about older ${n} plans?`, a: 'Not about affordability if they were interest-free plans taken out before 15 July 2026, because they weren’t regulated. Other credit you had may still be worth checking.' },
       { q: 'Do I need to list every plan?', a: `Say which plans you want reviewed. ${n} holds the details of each plan and payment.` },
+      { q: `What if I can’t pay ${n}?`, a: `Tell ${n} as soon as you can. For plans from 15 July 2026, providers must support people in financial difficulty and point them to free debt advice before ending or enforcing a plan.`, link: { kind: 'Guide', label: 'Can’t pay buy now pay later', href: '/claim-types/buy-now-pay-later/cant-pay-buy-now-pay-later/' } },
       reply, time,
     ];
     case 'card':

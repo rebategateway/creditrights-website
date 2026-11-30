@@ -21,6 +21,10 @@ const faqs = [...typeFaqs(l), ...(l.faqs ?? [])];
 const others = LENDER_INFO.filter((o) => o.type === l.type && o.slug !== l.slug);
 const borrowParam = p.borrow;
 const claim = claimFor(l.type);
+const showDecisions = l.decisions.length > 0 && !l.hideDecisions;
+// Brand pages link to their parent lender's page where we have one (e.g. Aqua → NewDay).
+const parent = l.group ? LENDER_INFO.find((o) => o.slug !== l.slug && o.name === l.group) : undefined;
+const brands = LENDER_INFO.filter((o) => o.slug !== l.slug && o.group === l.name && o.group !== o.name);
 // The legal name people see on credit files, where it differs from the brand (credit-file names hub).
 const entityName = l.entity.replace(/\s*\([^)]*\)\s*$/, '').replace(/,?\s+trading as .*$/i, '').trim();
 const fileName = entityName.toLowerCase().replace(/[^a-z0-9]/g, '') !== l.name.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -90,7 +94,8 @@ const article = {
       <section id="who" aria-labelledby="who-t">
         <h2 id="who-t">Who are {l.name}?</h2>
         {l.about.map((t) => <p>{t}</p>)}
-        <p class="meta">{l.group && <>Part of {l.group}. </>}Products: {l.products.charAt(0).toLowerCase() + l.products.slice(1)}.</p>
+        {brands.length > 0 && <p>{l.name} brands with their own page: {brands.map((b, i) => <>{i > 0 && ', '}<a href={lenderHref(b.slug)}>{b.name}</a></>)}.</p>}
+        <p class="meta">{l.group && (parent ? <>Part of <a href={lenderHref(parent.slug)}>{l.group}</a>. </> : <>Part of {l.group}. </>)}Products: {l.products.charAt(0).toLowerCase() + l.products.slice(1)}.</p>
         {fileName && <p class="meta">On your credit file or bank statement, {l.name} may show as {entityName}. <a href="/banks-and-lenders/credit-file-names/">Company names on credit files, A to Z</a>.</p>}
       </section>
       <section id="claim" aria-labelledby="claim-t">
@@ -110,7 +115,7 @@ const article = {
         </div>
         <p>{PUT_RIGHT_NOTE[l.type]}</p>
       </section>
-{l.decisions.length > 0 && (
+{showDecisions && (
       <section id="decisions" aria-labelledby="dec-t">
         <h2 id="dec-t">Ombudsman decisions about {l.name}</h2>
         <p>Published Financial Ombudsman decisions show how complaints like these are judged. Where a complaint is upheld, it is often only from a certain date or for certain lending. Every complaint is decided on its own facts, so these are examples, not a guide to what you’ll get.</p>
@@ -153,7 +158,7 @@ const article = {
         <h2>On this page</h2>
         <ol>
           <li><a href="#who">Who are {l.name}?</a></li><li><a href="#claim">Can I claim?</a></li><li><a href="#back">What you could get back</a></li>
-          {l.decisions.length > 0 && <li><a href="#decisions">Ombudsman decisions</a></li>}<li><a href="#questions">Questions</a></li><li><a href="#yourself">How to complain</a></li><li><a href="#sources">Sources</a></li>
+          {showDecisions && <li><a href="#decisions">Ombudsman decisions</a></li>}<li><a href="#questions">Questions</a></li><li><a href="#yourself">How to complain</a></li><li><a href="#sources">Sources</a></li>
         </ol>
       </nav>
       <nav class="card box" aria-label="Related">

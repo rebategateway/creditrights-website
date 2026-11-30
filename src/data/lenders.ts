@@ -32,7 +32,9 @@ export interface LenderInfo {
   complaintsUrl?: string;
   decisions: Decision[];
   /** Extra lender-specific questions. */
-  faqs?: { q: string; a: string }[];
+  faqs?: { q: string; a: string; link?: { label: string; kind: string; href: string } }[];
+  /** Keep the decisions in the data but don't show the section (every published decision is Not upheld; Jack, 30 Nov 2026). */
+  hideDecisions?: boolean;
   title?: string;
   h1?: string;
   description?: string;
@@ -66,6 +68,9 @@ export const LENDER_INFO: LenderInfo[] = [
       { ref: 'DRN-4501274', outcome: 'Upheld', summary: 'The bank should not have raised the limit to £5,000 in September 2017, and should have stepped in by September 2018. It was told to refund interest and charges on the balance above £4,200 from September 2017, and all of them from September 2018.', url: FOS('DRN-4501274') },
       { ref: 'DRN-5835365', outcome: 'Upheld', summary: 'A long-running student account overdraft: the bank failed to act on signs of financial difficulty once interest started being charged in March 2023.', url: FOS('DRN-5835365') },
       { ref: 'DRN-5976330', outcome: 'Not upheld', summary: 'The overdraft had stayed interest-free, so there was no loss to put right.', url: FOS('DRN-5976330') },
+    ],
+    faqs: [
+      { q: 'Why have I had a redress payment from Barclays?', a: 'Redress is money a firm pays to put something right. Your letter or statement should say what it was for, and Barclays can tell you if it doesn’t. In December 2020 the FCA found Barclays had not treated customers in arrears or financial difficulty fairly between 2014 and 2018, and more than £273 million was paid back. Being paid redress doesn’t stop you complaining that the lending itself was unaffordable: that’s a separate complaint.' },
     ],
     sources: [
       { label: 'FCA: FCA fines Barclays £26m over treatment of customers in financial difficulty', url: 'https://www.fca.org.uk/news/press-releases/fca-fines-barclays-treatment-customers-financial-difficulty' },
@@ -150,6 +155,7 @@ export const LENDER_INFO: LenderInfo[] = [
       { ref: 'DRN-4539635', outcome: 'Upheld', summary: 'An increase to a £4,000 limit in August 2017 was unaffordable. Charges on the balance above £2,000 were to be refunded.', url: FOS('DRN-4539635') },
     ],
     faqs: [
+      { q: 'Why have I had a redress payment from HSBC?', a: 'Redress is money a firm pays to put something right. Your letter or statement should say what it was for, and HSBC can tell you if it doesn’t. In May 2024 the FCA found HSBC had not treated customers in financial difficulty fairly in 2017 and 2018, and HSBC paid around £185 million in redress to more than 1.5 million customers. Being paid redress doesn’t stop you complaining that the lending itself was unaffordable: that’s a separate complaint.' },
       { q: 'I had an M&S Bank credit card or loan. Who do I complain to?', a: 'HSBC UK. M&S Bank is a trading name of HSBC UK Bank plc, so complaints about M&S Bank lending go to HSBC UK.' },
     ],
     sources: [
@@ -191,6 +197,9 @@ export const LENDER_INFO: LenderInfo[] = [
     decisions: [
       { ref: 'DRN-3650803', outcome: 'Upheld', summary: 'Repeated requests to raise the limit within 24 hours should have prompted proper checks. TSB was told to write off the balance.', url: FOS('DRN-3650803') },
       { ref: 'DRN-3707034', outcome: 'Not upheld', summary: 'A November 2020 increase was irresponsible, but TSB had already refunded the customer, so its offer was found fair.', url: FOS('DRN-3707034') },
+    ],
+    faqs: [
+      { q: 'Why have I had a redress payment from TSB?', a: 'Redress is money a firm pays to put something right. Your letter or statement should say what it was for, and TSB can tell you if it doesn’t. In October 2024 the FCA found TSB had not treated customers in financial difficulty fairly between 2014 and 2020, and TSB paid £99.9 million in redress to 232,849 customers. Being paid redress doesn’t stop you complaining that the lending itself was unaffordable: that’s a separate complaint.' },
     ],
     sources: [
       { label: 'FCA: FCA fines TSB over treatment of customers in financial difficulty', url: 'https://www.fca.org.uk/news/press-releases/fca-fines-tsb-over-treatment-customers-financial-difficulty' },
@@ -545,6 +554,35 @@ export const LENDER_INFO: LenderInfo[] = [
       { label: 'Fluid', url: 'https://www.fluid.co.uk/' },
       { label: 'NewDay: company registration details', url: 'https://www.newday.co.uk/site-services/company-registration-details/' },
       { label: 'Financial Ombudsman: DRN-6000006', url: 'https://www.financial-ombudsman.org.uk/decision/DRN-6000006.pdf' },
+    ],
+  },
+  {
+    slug: 'newday', name: 'NewDay', type: 'card', aliases: ['NewDay Ltd', 'NewDay Limited', 'NewDay Cards', 'New Day'],
+    entity: 'NewDay Ltd', frn: '690292', companyNo: '07297722',
+    products: 'Credit cards, store cards and point-of-sale credit under its own and partner brands', status: 'Trading',
+    checked: '2026-11-30',
+    about: [
+      'NewDay Ltd is a UK credit card provider. Its own brands include Aqua, Bip and Newpay, and it provides cards for partner brands including John Lewis & Partners, AO and Argos. Marbles and Fluid cards are also provided by NewDay.',
+      'If your card or account was with one of these brands, NewDay Ltd made the lending decisions, so an affordability complaint goes to NewDay, and NewDay Ltd is the name you may see on your credit file. Each brand has its own page below with decisions about that card.',
+    ],
+    complaintsUrl: 'https://www.newday.co.uk/contact-us/',
+    decisions: [
+      { ref: 'DRN-6000006', outcome: 'Upheld', summary: 'Fluid: a £900 card given in June 2022 when the customer’s existing NewDay Debenhams card had gone over its £450 limit six times in the previous 12 months. NewDay was told to remove all interest, fees, charges and insurances not already refunded, refund any overpayment with 8% simple interest and remove adverse credit file information.', url: FOS('DRN-6000006') },
+      { ref: 'DRN-6151896', outcome: 'Partly upheld', summary: 'John Lewis Partnership Card: opening the £1,200 account in December 2023 was fair, but the August 2024 increase to £2,000 was unaffordable and the later increases followed from it. NewDay was told to refund interest, fees and charges on balances above £1,200 after 27 August 2024, with 8% simple interest on any overpayment.', url: FOS('DRN-6151896') },
+      { ref: 'DRN-5127011', outcome: 'Partly upheld', summary: 'Aqua, Marbles and AO Finance accounts: interest was removed on Aqua balances above £1,700 from June 2021, and all interest and charges were removed on the Marbles and AO accounts.', url: FOS('DRN-5127011') },
+    ],
+    faqs: [
+      { q: 'Which cards does NewDay provide?', a: 'NewDay’s own brands include Aqua, Bip and Newpay, and it provides cards for John Lewis & Partners, AO and Argos. Marbles and Fluid cards are also NewDay’s.' },
+      { q: 'Why is NewDay Ltd on my credit file?', a: 'Because NewDay Ltd provides the credit behind its brands. A card from Aqua, Marbles, Fluid, Argos, John Lewis or AO usually shows under NewDay Ltd.', link: { kind: 'A to Z', label: 'Company names on credit files', href: '/banks-and-lenders/credit-file-names/' } },
+      { q: 'Can I complain about more than one NewDay card?', a: 'Yes. Name each card or account in your complaint. NewDay holds the records for all of them.' },
+    ],
+    sources: [
+      { label: 'NewDay: our brands', url: 'https://www.newday.co.uk/who-we-are/brands/' },
+      { label: 'NewDay: company registration details', url: 'https://www.newday.co.uk/site-services/company-registration-details/' },
+      { label: 'FCA register: NewDay Ltd (690292)', url: 'https://register.fca.org.uk/s/search?q=690292&type=Companies' },
+      { label: 'Financial Ombudsman: DRN-6000006', url: 'https://www.financial-ombudsman.org.uk/decision/DRN-6000006.pdf' },
+      { label: 'Financial Ombudsman: DRN-6151896', url: 'https://www.financial-ombudsman.org.uk/decision/DRN-6151896.pdf' },
+      { label: 'Financial Ombudsman: DRN-5127011', url: 'https://www.financial-ombudsman.org.uk/decision/DRN-5127011.pdf' },
     ],
   },
   {
@@ -1019,6 +1057,9 @@ export const LENDER_INFO: LenderInfo[] = [
       { ref: 'DRN-4049534', outcome: 'Upheld', summary: 'A July 2021 conditional sale agreement for a £10,995 car at 39.9% APR was found to be irresponsible lending. Moneybarn had to end the agreement and collect the car at no cost. It could keep £190 for each month Mr M had the car and had to refund the deposit and any overpayments with interest. It also had to remove adverse credit file entries.', url: FOS('DRN-4049534') },
       { ref: 'DRN-4295770', outcome: 'Not upheld', summary: 'The complaint was about a 60-month hire purchase agreement from May 2021 with monthly payments of £502.96. The ombudsman found Moneybarn’s checks were not proportionate, but better checks would probably have shown the payments were affordable, so no redress was ordered.', url: FOS('DRN-4295770') },
     ],
+    faqs: [
+      { q: 'Why have I had a redress payment from Moneybarn?', a: 'Redress is money a firm pays to put something right. Your letter or statement should say what it was for, and Moneybarn can tell you if it doesn’t. In February 2020 the FCA found Moneybarn had treated customers in arrears unfairly between 2014 and 2017, and Moneybarn paid more than £30 million in redress to 5,933 customers. Being paid redress doesn’t stop you complaining that the lending itself was unaffordable: that’s a separate complaint.' },
+    ],
     sources: [
       { label: 'Moneybarn: Feedback and complaints (legal footer, FRN, company number)', url: 'https://www.moneybarn.com/about-us/feedback-and-complaints' },
       { label: 'Moneybarn: Complaints data, 1 Jan to 31 Jul 2026', url: 'https://www.moneybarn.com/complaints-data/' },
@@ -1263,6 +1304,7 @@ export const LENDER_INFO: LenderInfo[] = [
       'Snap Finance Limited is a Milton Keynes lender. Its Snap Loan pays for goods at local, national and online retailers that offer it, and is repaid in monthly instalments; the deposit depends on the retailer. Snap says it assesses each application against eligibility and affordability criteria.',
     ],
     complaintsUrl: 'https://snapfinance.co.uk/contact-us/complaints',
+    hideDecisions: true,
     decisions: [
       { ref: 'DRN-4698819', outcome: 'Not upheld', summary: 'A £2,506.94 loan in February 2023, repayable over 36 months. The ombudsman found the lending was not irresponsible.', url: FOS('DRN-4698819') },
       { ref: 'DRN-5594818', outcome: 'Not upheld', summary: 'A £1,385 loan for a £1,400 purchase in July 2022, repayable over 24 months. The ombudsman found Snap’s checks were proportionate and the payments affordable.', url: FOS('DRN-5594818') },
@@ -1703,6 +1745,7 @@ export const LENDER_INFO: LenderInfo[] = [
       'FCE Bank is the UK-based subsidiary through which Ford Motor Credit Company runs its European business. Ford Motor Company’s 2025 annual report says Europe is Ford Credit’s largest operation outside the United States, and that the United Kingdom and Germany are its largest European markets.',
     ],
     complaintsUrl: 'https://www.ford.co.uk/support/how-tos/owner-resources/ford-credit/how-do-i-make-a-complaint-with-ford-credit',
+    hideDecisions: true,
     decisions: [
       { ref: 'DRN-6034231', outcome: 'Not upheld', summary: 'Miss E took a hire purchase agreement for a new vehicle in March 2021, with £19,721 financed. The investigator upheld the complaint, but the ombudsman found that although Ford Credit could not show its checks were proportionate, her open banking data showed salary and benefits income that meant better checks would probably have shown the payments were affordable. No redress was ordered.', url: FOS('DRN-6034231') },
       { ref: 'DRN-5677398', outcome: 'Not upheld', summary: 'Mrs B took a hire purchase agreement for a new Ford in November 2023, with 49 monthly payments of £299 and an optional final payment of £8,706. Ford Credit did not provide enough evidence of its checks, but her credit file and bank statements showed the repayments were affordable, so the ombudsman found it did not lend irresponsibly. No redress was ordered.', url: FOS('DRN-5677398') },
@@ -2031,6 +2074,7 @@ export const LENDER_INFO: LenderInfo[] = [
       'It finances cars and motorcycles through dealers, brokers and partnerships with manufacturers, including a joint venture with Hyundai Capital for Hyundai and Kia finance. It says it has over half a million live customer agreements.',
     ],
     complaintsUrl: 'https://www.santanderconsumer.co.uk/making-a-complaint',
+    hideDecisions: true,
     decisions: [
       { ref: 'DRN-5954529', outcome: 'Not upheld', summary: 'Mr B financed a car on a conditional sale agreement in October 2021, borrowing £10,633.87. The ombudsman found Santander could not fully evidence its checks, but reasonable checks would not have shown the lending was unaffordable, as his credit file and bank statements showed no signs of financial difficulty. Santander did not have to take any further action.', url: FOS('DRN-5954529') },
       { ref: 'DRN-5694784', outcome: 'Not upheld', summary: 'Mrs B financed a car with a £10,557 conditional sale agreement in 2019. The ombudsman found Santander’s checks were not reasonable and proportionate, as there was no evidence it understood her income or essential spending, but there was not enough evidence that she could not sustainably repay. No redress was required.', url: FOS('DRN-5694784') },
@@ -2100,6 +2144,7 @@ export const LENDER_INFO: LenderInfo[] = [
       'It is part of the financial services business coordinated by Toyota Financial Services Corporation, a wholly owned subsidiary of Toyota Motor Corporation.',
     ],
     complaintsUrl: 'https://www.toyota.co.uk/help-centre/complaints-and-feedback#financial-services-complaints',
+    hideDecisions: true,
     decisions: [
       { ref: 'DRN-5621347', outcome: 'Not upheld', summary: 'The estate of Mr M complained about a hire purchase agreement for a car taken in July 2023, with about £21,000 financed over 48 months. The ombudsman found Toyota Financial Services did not verify Mr M’s income, so its checks were not proportionate, but his bank statements showed he could sustainably afford the agreement. No redress was ordered.', url: FOS('DRN-5621347') },
       { ref: 'DRN-5641665', outcome: 'Not upheld', summary: 'Ms D took two car finance agreements, for £14,255.65 in February 2020 and £21,084.04 in April 2021, each over 48 months. Toyota relied on a credit check only, so its checks were not proportionate, but her bank statements showed disposable income of about £550 and £650 a month, so it would probably still have lent. No redress was ordered.', url: FOS('DRN-5641665') },

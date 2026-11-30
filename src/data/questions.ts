@@ -42,6 +42,10 @@ const SRC = {
   cp1843: { label: 'FCA CP18/43: high-cost credit review (catalogue credit, store cards and home credit)', url: 'https://www.fca.org.uk/publication/consultation/cp18-43.pdf' },
   ps1819: { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
   fosBiz: { label: 'Financial Ombudsman: how it handles unaffordable lending complaints', url: 'https://www.financial-ombudsman.org.uk/businesses/complaints-deal/consumer-credit/unaffordable-lending' },
+  disp16: { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
+  ps261: { label: 'FCA PS26/1: regulation of deferred payment credit', url: 'https://www.fca.org.uk/publications/policy-statements/ps26-1-regulation-deferred-payment-credit' },
+  fosBnpl: { label: 'Financial Ombudsman: BNPL complaints from 15 July 2026', url: 'https://www.financial-ombudsman.org.uk/who-we-are/data-insight/news/bnpl-complaints-15-july' },
+  debtAdvice: { label: 'MoneyHelper: Debt Advice Locator (free debt advice)', url: 'https://www.moneyhelper.org.uk/en/money-troubles/dealing-with-debt/debt-advice-locator' },
   dec: (ref: string, what: string) => ({ label: `Financial Ombudsman: ${ref} (${what})`, url: `https://www.financial-ombudsman.org.uk/decision/${ref}.pdf` }),
 };
 
@@ -309,6 +313,159 @@ export const QUESTIONS: QuestionPage[] = [
     ],
     sources: [SRC.fos, SRC.fosBiz, SRC.disp, SRC.dec('DRN-6019198', 'account taken over by Lowell: lending is the original lender’s responsibility'), SRC.dec('DRN-4640881', 'debt managed by Capquest: raise the lending with the original lender'), SRC.dec('DRN-4486595', 'Halifax, upheld, debt sold: buy it back or work with the new owner'), SRC.dec('DRN-4588170', 'debt buyer responsible only for its own collection')],
     checked: '2026-11-23',
+  },
+  {
+    guide: 'payday-loans',
+    slug: 'claim-back-payday-loan-interest',
+    title: 'Can you claim back interest on payday loans? | CreditRights',
+    description: 'How to claim back payday loan interest and charges: when a lender should have stopped lending, what the ombudsman orders, and payday lenders still trading.',
+    h1: 'Can you claim back interest on payday loans?',
+    label: 'Claim back payday loan interest',
+    answer: 'Yes, if the lender should have seen the loans weren’t affordable. That often means you were taking one loan after another, borrowing more each time, or already behind on other debts. If the ombudsman agrees, the lender refunds the interest and charges on those loans, with interest, and removes negative entries from your credit file.',
+    borrow: 'loan',
+    sections: [
+      {
+        id: 'when',
+        heading: 'When you can claim back payday loan interest',
+        paras: [
+          'A payday or short-term lender has to check each loan is affordable before lending, and every new loan is a new lending decision. Published ombudsman decisions show the patterns that most often lead to a refund:',
+        ],
+        points: [
+          { title: 'A new loan soon after repaying the last', text: 'In one MoneyBoat case the second loan was taken a day after the first was repaid and was seven times bigger (DRN-3433244).' },
+          { title: 'Loans getting bigger or more frequent', text: 'Borrowing that grows over time can show you were relying on this kind of credit.' },
+          { title: 'Several loans running at once', text: 'In a Lending Stream case the borrower had several loans running and defaults on file when the third loan was given (DRN-4305287).' },
+          { title: 'Problems the lender could already see', text: 'Cashfloat’s own checks showed defaulted accounts and several open short-term loans, so it had to refund both loans (DRN-3478222).' },
+        ],
+      },
+      {
+        id: 'back',
+        heading: 'What you get back',
+        paras: [
+          'Where the ombudsman finds a lender shouldn’t have lent, it typically says the lender should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are removed first and your payments are taken off what you borrowed; anything you paid above that is refunded.',
+          'The lender is also likely to be told to remove adverse information about those loans from your credit file. Often only some of the loans are upheld: in a Fernovo case the ombudsman upheld loans 9 to 11 of 17 (DRN-5912511).',
+        ],
+      },
+      {
+        id: 'how',
+        heading: 'How to claim back payday loan interest',
+        paras: [
+          'You can complain to the lender yourself, or use our check and we introduce your claim to a specialist who makes the complaint for you.',
+        ],
+        points: [
+          { title: 'List the loans you remember', text: 'Rough dates are enough. The lender holds the details of every loan and payment.' },
+          { title: 'Complain to the lender', text: 'Say the loans weren’t affordable and ask for the interest and charges to be refunded.' },
+          { title: 'Wait up to eight weeks', text: 'The lender has eight weeks to send its final response.' },
+          { title: 'Take it to the Financial Ombudsman', text: 'If you disagree with the answer, or it’s late, you normally have six months from the final response.' },
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I claim back interest on payday loans?', a: 'Yes, if the lender should have seen the loans weren’t affordable. If the complaint is upheld, the interest and charges on those loans are refunded with interest.' },
+      { q: 'Can I claim if I’ve paid the loans off?', a: 'Yes. Repaid loans can still be looked at, within the ombudsman’s time limits.' },
+      { q: 'How far back can I claim payday loans?', a: 'Usually six years from the lending, or three years from when you knew (or should have known) you had cause to complain, whichever is later (FCA Handbook DISP 2.8).' },
+      { q: 'Will every loan be refunded?', a: 'Not always. The ombudsman often finds the first loans were fair and upholds the complaint from the point the lender should have stopped.' },
+      { q: 'Do I need my old loan agreements?', a: 'No. The lender holds the records of every loan and payment.' },
+    ],
+    sources: [SRC.fosBiz, SRC.fos, SRC.disp, SRC.dec('DRN-3433244', 'MoneyBoat'), SRC.dec('DRN-4305287', 'Lending Stream'), SRC.dec('DRN-3478222', 'Cashfloat'), SRC.dec('DRN-5912511', 'Fernovo')],
+    checked: '2026-11-30',
+  },
+  {
+    guide: 'personal-loans',
+    slug: 'claim-for-a-loan-already-paid-off',
+    title: 'Can I claim for a loan I’ve already paid off? | CreditRights',
+    description: 'You can complain about a loan you’ve paid off. The time limits, what you can get back on a repaid loan, and ombudsman decisions on loans already repaid.',
+    h1: 'Can I claim for a loan I’ve already paid off?',
+    label: 'Claim for a loan you’ve paid off',
+    answer: 'Yes. Paying a loan off doesn’t stop you complaining that it was unaffordable. The time limit is usually six years from the lending, or three years from when you realised you had cause to complain, whichever is later. If the complaint is upheld, the interest and charges you paid are refunded with interest.',
+    borrow: 'loan',
+    sections: [
+      {
+        id: 'time',
+        heading: 'Time limits for a paid-off loan',
+        paras: [
+          'The Financial Ombudsman can’t look at a complaint referred more than six years after the event complained about, or, if later, more than three years after you knew or ought reasonably to have known you had cause to complain. The six years run from the lending decision, not from when you finished paying.',
+          'You also have to complain to the lender first. It has eight weeks to send a final response, and you then normally have six months to take the complaint to the ombudsman.',
+        ],
+      },
+      {
+        id: 'back',
+        heading: 'What you get back on a repaid loan',
+        paras: [
+          'Because the loan is repaid, there’s no balance to reduce. Where a complaint is upheld, the ombudsman typically says the lender should refund the interest and charges you paid, with interest, and remove adverse information about the loan from your credit file.',
+        ],
+      },
+      {
+        id: 'decisions',
+        heading: 'Decisions on loans that were already repaid',
+        paras: [
+          'In these published decisions the earlier loan had already been repaid. They are examples, not a guide to what you’ll get:',
+        ],
+        points: [
+          { title: 'Cashfloat, DRN-3478222', text: 'Two loans of £500 and £1,000 in 2021; the second was approved within hours of the first being repaid. Cashfloat had to refund the interest and charges on both loans and clear the credit file.' },
+          { title: 'MoneyBoat, DRN-3433244', text: 'A second loan taken a day after the first was repaid, seven times bigger. The complaint was upheld.' },
+        ],
+      },
+      {
+        id: 'how',
+        heading: 'How to claim for a loan you’ve paid off',
+        paras: [
+          'Complain to the lender that made the loan, even if the account is closed: it still holds the records. Or use our check and we introduce your claim to a specialist who makes the complaint for you.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'Can I claim for a loan I’ve paid off?', a: 'Yes. Repaid loans can be complained about, within the ombudsman’s time limits.' },
+      { q: 'How far back can I claim for a loan?', a: 'Usually six years from the lending, or three years from when you knew (or should have known) you had cause to complain, whichever is later (FCA Handbook DISP 2.8).' },
+      { q: 'What do I get back if the loan is repaid?', a: 'If the complaint is upheld, typically the interest and charges you paid, with interest, and adverse credit file entries about the loan removed.' },
+      { q: 'Does this apply to old payday loans?', a: 'Yes, within the same time limits.' },
+      { q: 'Do I need my old statements?', a: 'No. The lender keeps the records of the loan and your payments.' },
+    ],
+    sources: [SRC.disp, SRC.disp16, SRC.fosBiz, SRC.fos, SRC.dec('DRN-3478222', 'Cashfloat'), SRC.dec('DRN-3433244', 'MoneyBoat')],
+    checked: '2026-11-30',
+  },
+  {
+    guide: 'buy-now-pay-later',
+    slug: 'cant-pay-buy-now-pay-later',
+    title: 'What happens if you can’t pay buy now pay later? | CreditRights',
+    description: 'Can’t pay Klarna, Clearpay or another buy now pay later plan? What providers must do since July 2026, free debt advice, and when you can complain.',
+    h1: 'What happens if you can’t pay buy now pay later?',
+    label: 'Can’t pay buy now pay later',
+    answer: 'Tell the provider straight away. For plans taken out from 15 July 2026, providers must support people in financial difficulty and point them to free debt advice before ending or enforcing a plan. If the provider didn’t check you could afford the plans in the first place, you can also complain.',
+    borrow: 'other',
+    sections: [
+      {
+        id: 'first',
+        heading: 'What to do first',
+        paras: [
+          'Contact the provider before a payment is missed if you can. Free, confidential help from a debt adviser is available through MoneyHelper’s Debt Advice Locator, online, by phone or face to face.',
+          'The rules don’t require providers to report to credit reference agencies, but many report to some of them, so a missed payment may show on your credit file.',
+        ],
+      },
+      {
+        id: 'rules',
+        heading: 'What providers must do since 15 July 2026',
+        paras: [
+          'Interest-free buy now pay later became regulated on 15 July 2026. For plans taken out from that date, the provider must support people in or close to financial difficulty, and give notice and point to free debt advice before ending or enforcing a plan.',
+          'Plans taken out before 15 July 2026 aren’t covered by these rules.',
+        ],
+      },
+      {
+        id: 'complain',
+        heading: 'If the plans weren’t affordable',
+        paras: [
+          'For plans from 15 July 2026 the provider also had to check you could afford each plan before agreeing it, including small ones. If you had several plans running, used them for essentials or already had missed payments elsewhere, you can complain that it didn’t check properly, and then go to the Financial Ombudsman.',
+          'If your older plans aren’t covered, other credit you used at the same time, such as an overdraft, credit card or catalogue account, may be worth checking.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'What happens if I can’t pay Klarna or Clearpay?', a: 'Tell the provider. For plans from 15 July 2026 it must support you if you’re in financial difficulty and point you to free debt advice before ending or enforcing the plan.' },
+      { q: 'Will a missed buy now pay later payment affect my credit file?', a: 'It can. The rules don’t require providers to report to credit reference agencies, but many report to some of them.' },
+      { q: 'Can I complain if I couldn’t afford my plans?', a: 'Yes, for plans taken out from 15 July 2026. Complain to the provider first, then the Financial Ombudsman.' },
+      { q: 'Where can I get free debt advice?', a: 'MoneyHelper’s Debt Advice Locator lists free, confidential debt advisers online, by phone and face to face.' },
+    ],
+    sources: [SRC.ps261, SRC.fosBnpl, SRC.debtAdvice, SRC.fosBiz, SRC.disp],
+    checked: '2026-11-30',
   },
 ];
 

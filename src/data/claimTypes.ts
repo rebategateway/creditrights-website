@@ -3,6 +3,7 @@
 // for that product alone. Every rule, date and decision here has a source in
 // the page's `sources` list: check it before changing a fact.
 import type { Decision } from './lenders';
+import type { Faq } from './faqs';
 import { AVERAGES } from './averages';
 
 const FOS = (ref: string) => `https://www.financial-ombudsman.org.uk/decision/${ref}.pdf`;
@@ -32,7 +33,7 @@ export interface ClaimType {
   lendersHeading?: string;
   /** Extra section for anything distinctive about this product. */
   extra?: { id: string; heading: string; paras: string[] };
-  faqs: { q: string; a: string }[];
+  faqs: Faq[];
   /** "How to complain …" paragraphs (the free route). */
   complain: string[];
   sources: { label: string; url: string }[];
@@ -90,7 +91,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'Will my bank take my overdraft away?', a: 'It can. If a complaint is upheld, the bank may reduce or remove the overdraft and agree an affordable way to repay what’s left.' },
       { q: 'Does using my overdraft every month mean I can claim?', a: 'Not on its own. The ombudsman looks at whether the bank should have realised the borrowing had become a problem, for example because you never got out of it or other debts were building.' },
       { q: 'Can I claim for an account I’ve closed?', a: 'Yes. Closed accounts can still be looked at, subject to the time limits.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from the lending, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from the lending, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman typically says the bank should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are taken off first and anything you’ve overpaid is refunded. Adverse credit file entries about that lending are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The bank has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the bank says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the bank’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to your bank directly and for free. Explain that you relied on the overdraft, when it started, and that you want the interest and charges reviewed. Each bank’s page on this site links to its complaints page.',
@@ -103,8 +107,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'credit-cards',
@@ -154,7 +159,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'Can I claim for a store card?', a: 'Yes. Store cards are credit cards for one retailer, and the same lending rules apply.' },
       { q: 'What does persistent debt mean?', a: 'Paying more in interest, fees and charges than off what you borrowed over 18 months. Since 2018 card providers have had to contact people in that position, and at 36 months offer a way to clear the balance.' },
       { q: 'I only ever paid the minimum. Does that help?', a: 'It can. Long periods of minimum payments, especially before a limit increase, are something the ombudsman looks at.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from the lending, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from the lending, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman typically says the card provider should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are taken off first and anything you’ve overpaid is refunded. Adverse credit file entries about that lending are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The card provider has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the card provider says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the card provider’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to the card provider directly and for free. Say which account, when the limit increases happened, and that you want them reviewed for affordability.',
@@ -168,8 +176,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'payday-loans',
@@ -219,7 +228,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'What if the lender has gone bust?', a: 'You can’t usually get a refund from a lender that has collapsed, unless it set up a redress scheme. Several big payday lenders have closed. Our lender pages only cover lenders that are still trading.' },
       { q: 'Does it matter that each loan was small?', a: 'Not necessarily. The ombudsman looks at the whole pattern, and a long run of small loans can still be unaffordable.' },
       { q: 'What if my loan was sold to a debt collector?', a: 'You still complain to the lender that made the decision to lend.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from each loan, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from each loan, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman typically says the lender should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are taken off first and anything you’ve overpaid is refunded. Adverse credit file entries about that lending are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The lender has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the lender says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the lender’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to the lender directly and for free. List the loans you took, if you can, and say you want them reviewed for affordability. Our lender pages link to each lender’s complaints page.',
@@ -232,8 +244,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'personal-loans',
@@ -284,7 +297,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'I took the loan to clear other debts. Can I still claim?', a: 'Yes. The lender still had to check the new repayments were affordable. The ombudsman looks at whether the lender could reasonably expect the loan to leave you better off.' },
       { q: 'Does a high-street bank loan count?', a: 'Yes. Any lender had to check affordability, including high-street banks. Most credit union loans fall outside these rules.' },
       { q: 'What if my loan was sold to a debt collector?', a: 'You still complain to the lender that made the decision to lend.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from the loan, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from the loan, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman typically says the lender should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are taken off first and anything you’ve overpaid is refunded. Adverse credit file entries about that lending are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The lender has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the lender says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the lender’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to the lender directly and for free. Say which loan, when you took it, and that you want it reviewed for affordability.',
@@ -295,8 +311,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'catalogues',
@@ -347,7 +364,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'I have accounts with several brands. Do I complain to each?', a: 'Check who provides the credit. Several brands can belong to one provider, and one complaint can cover all of them.' },
       { q: 'Can I claim if the account is closed?', a: 'Yes. Closed accounts can still be looked at, subject to the time limits.' },
       { q: 'What about buy now pay later on my catalogue account?', a: 'Buy now pay later offers on a catalogue account are part of a regulated credit account, so they’re covered. Since March 2019 providers have had to explain them clearly and remind you before the offer period ends.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from the lending, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from the lending, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman typically says the provider should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are taken off first and anything you’ve overpaid is refunded. Adverse credit file entries about that lending are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The provider has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the provider says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the provider’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to the credit provider directly and for free. Say which account and when the limit increases happened, and ask for them to be reviewed for affordability.',
@@ -359,8 +379,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'guarantor-loans',
@@ -409,7 +430,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'Can I complain if my guarantor made the payments?', a: 'Yes. If the loan wasn’t affordable for you, that’s a complaint about the lender’s checks on you.' },
       { q: 'What if the lender has gone bust?', a: 'Several guarantor lenders have closed. Where a lender collapsed, you usually can’t get a refund unless it set up a redress scheme.' },
       { q: 'Can I claim if the loan is paid off?', a: 'Yes. Repaid loans can still be looked at, subject to the time limits.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from the loan, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from the loan, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman typically says the lender should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are taken off first and anything you’ve overpaid is refunded. Adverse credit file entries about that lending are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The lender has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the lender says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the lender’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'Borrowers and guarantors can each complain to the lender directly and for free. Say whether you were the borrower or the guarantor, which loan, and that you want the lender’s checks reviewed.',
@@ -423,8 +447,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'doorstep-loans',
@@ -479,7 +504,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'What if my agent offered the new loan?', a: 'Lending decisions are the lender’s responsibility, whoever made the offer.' },
       { q: 'What if the lender has closed?', a: 'You usually can’t get a full refund from a lender that has collapsed. Check whether it ran a redress scheme and whether its deadline has passed.' },
       { q: 'Can I claim for loans I’ve paid off?', a: 'Yes. Repaid loans can still be looked at, subject to the time limits.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from each loan, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from each loan, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman typically says the lender should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are taken off first and anything you’ve overpaid is refunded. Adverse credit file entries about that lending are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The lender has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the lender says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the lender’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to the lender directly and for free. List the loans if you can, and say you want them reviewed for affordability.',
@@ -495,8 +523,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'logbook-loans',
@@ -546,7 +575,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'Can I claim if I’ve paid it off?', a: 'Yes. Repaid loans can still be looked at, subject to the time limits.' },
       { q: 'Is a logbook loan the same as car finance?', a: 'No. With car finance the lender pays for the car. With a logbook loan you already own the car and borrow against it. Both can be complained about if they weren’t affordable.' },
       { q: 'Why wasn’t my logbook loan covered by the payday price cap?', a: 'The cap only applies to unsecured high-cost short-term credit. A logbook loan is secured on your vehicle, so it falls outside it.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from the loan, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from the loan, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman typically says the lender should refund the interest and charges you paid, with interest. If you still owe money, interest and charges are taken off first and anything you’ve overpaid is refunded. Adverse credit file entries about that lending are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The lender has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the lender says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the lender’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to the lender directly and for free. Give the loan details and say you want the lender’s affordability checks reviewed.',
@@ -558,8 +590,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'car-finance',
@@ -612,7 +645,10 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'Can I claim if I still have the car?', a: 'Yes. If the complaint is upheld, the lender may end the agreement and take the car back, and refund anything you paid above a fair amount for using it.' },
       { q: 'Can I claim if the car was repossessed or I handed it back?', a: 'Yes. You can still complain about whether the lending was affordable in the first place.' },
       { q: 'Does PCP count?', a: 'Yes. Hire purchase, PCP and conditional sale are all covered by the affordability rules.' },
-      { q: 'How far back can I claim?', a: 'Usually six years from the agreement, or three years from when you realised you had cause to complain, whichever is later.' },
+      { q: 'How far back can I claim?', a: 'Usually six years from the agreement, or three years from when you realised you had cause to complain, whichever is later.', link: { kind: 'Guide', label: 'Claiming for borrowing you’ve paid off', href: '/claim-types/personal-loans/claim-for-a-loan-already-paid-off/' } },
+      { q: 'How much could I get back?', a: 'If the complaint is upheld, the ombudsman would usually tell the finance company to take back the car and cancel any further payments. It might also refund your deposit with interest, and if you’ve used the car it may let the finance company keep some or all of the monthly payments. Adverse credit file entries about the agreement are usually removed.' },
+      { q: 'How long does a complaint take?', a: 'The finance company has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the finance company says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the finance company’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to the finance company directly and for free. That’s the company named on your agreement, not the dealer. Say you want its affordability checks reviewed.',
@@ -625,8 +661,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
   {
     slug: 'buy-now-pay-later',
@@ -676,6 +713,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { q: 'Do providers have to check I can afford it?', a: 'Yes, for plans from 15 July 2026, including small ones. The check can be lighter where there’s clearly no affordability risk.' },
       { q: 'Is BNPL on my catalogue account covered?', a: 'Yes. It’s part of a regulated credit account, so the affordability rules have applied for years.' },
       { q: 'Does BNPL go on my credit file?', a: 'The rules don’t require providers to report to credit reference agencies, but many report to some of them.' },
+      { q: 'How much could I get back?', a: 'Plans are interest-free, so there’s usually less to refund than on other credit. If a complaint about a plan from 15 July 2026 is upheld, the main gains are any charges refunded and your credit file put right.' },
+      { q: 'How long does a complaint take?', a: 'The provider has eight weeks to send its final response (FCA Handbook DISP 1.6). If you disagree with it, or it hasn’t replied by then, you can take the complaint to the Financial Ombudsman.' },
+      { q: 'What if the provider says no?', a: 'You can take the complaint to the Financial Ombudsman for free, normally within six months of the provider’s final response (FCA Handbook DISP 2.8). The ombudsman looks at the evidence and makes its own decision.' },
     ],
     complain: [
       'You can complain to the provider directly and for free. Say which plans you want reviewed and that you’re complaining about affordability.',
@@ -689,8 +729,9 @@ export const CLAIM_TYPES: ClaimType[] = [
       { label: 'Financial Ombudsman: unaffordable lending (consumer guide)', url: 'https://www.financial-ombudsman.org.uk/consumers/complaints-can-help/credit-borrowing-money/unaffordable-lending' },
       { label: 'FCA PS18/19: assessing creditworthiness in consumer credit', url: 'https://www.fca.org.uk/publication/policy/ps18-19.pdf' },
       { label: 'FCA Handbook DISP 2.8: time limits for taking a complaint to the ombudsman', url: 'https://handbook.fca.org.uk/handbook/DISP/2/8.html' },
+      { label: 'FCA Handbook DISP 1.6: final response within eight weeks', url: 'https://handbook.fca.org.uk/handbook/DISP/1/6.html' },
     ],
-    checked: '2026-10-16',
+    checked: '2026-11-30',
   },
 ];
 
