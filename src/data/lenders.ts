@@ -367,6 +367,7 @@ export const LENDER_INFO: LenderInfo[] = [
     ],
     complaintsUrl: 'https://loans2go.co.uk/complaints-data/',
     decisions: [
+      { ref: 'DRN-6279174', outcome: 'Upheld', summary: 'The borrower had opened eight new loans in the seven months before a November 2025 refinance, so lending again was not shown to be sustainable. Adverse information is to come off her credit file.', url: FOS('DRN-6279174') },
       { ref: 'DRN-5823883', outcome: 'Upheld', summary: 'The borrower’s income could have been as low as £805.50 a month, so a £51.39 monthly repayment was not shown to be sustainable.', url: FOS('DRN-5823883') },
       { ref: 'DRN4441181', outcome: 'Upheld', summary: 'An 18-month loan with an APR over 1,000% was unfair given the borrower’s circumstances. The balance was reduced.', url: FOS('DRN4441181') },
     ],
